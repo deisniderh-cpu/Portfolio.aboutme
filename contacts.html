@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacts | LEEPIE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, sans-serif;
+        }
+
+        body {
+
+            background:
+                linear-gradient(135deg, #071018, #0f1b2d);
+
+            color: white;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            padding: 60px 20px;
+
+        }
+
+        .container {
+
+            width: 900px;
+            max-width: 100%;
+
+        }
+
+        h1 {
+
+            font-size: 52px;
+
+            font-weight: 800;
+
+            margin-bottom: 35px;
+
+            letter-spacing: 2px;
+
+        }
+
+        .contact {
+
+            background: rgba(255, 255, 255, .07);
+
+            border: 1px solid rgba(255, 255, 255, .08);
+
+            backdrop-filter: blur(18px);
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+        }
+
+        .contact h2 {
+
+            font-size: 22px;
+
+            margin-bottom: 15px;
+
+            color: #53b9ff;
+
+        }
+
+        .value {
+
+            color: #d6e5f5;
+
+            font-size: 17px;
+
+            word-break: break-word;
+
+        }
+
+        .private {
+
+            filter: blur(7px);
+
+            user-select: none;
+
+            pointer-events: none;
+
+        }
+
+        .note {
+
+            margin-top: 10px;
+
+            color: #8da7bf;
+
+            font-size: 14px;
+
+            font-style: italic;
+
+        }
+
+        .SteamCC {
+            width: 500px;
+            height: 300px;
+
+            border-radius: 30px;
+            border: 3px solid #53b9ff;
+
+            transition: all 0.35s ease;
+        }
+
+        .SteamCC:hover {
+            transform: scale(1.08);
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(83, 185, 255, .4);
+        }
+
+        .TGK{
+            width: 150px;
+            height: 200px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Contacts</h1>
+
+        <div class="contact">
+            <h2>Telegram</h2>
+            <div class="value">
+                <a href="https://t.me/Sapiens_w"><img class="TGK" src="./tff.png" alt=""></a>
+                <a href="https://t.me/dudeHDD"><img class="TGK" src="./tg.png" alt=""></a>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h2>Steam</h2>
+            <div class="value">
+                <a href="https://steamcommunity.com/profiles/76561198777150685/"><img class="SteamCC"
+                        src="./photo_2026-08-04_16-05-27.jpg" alt=""></a>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h2>Email</h2>
+            <div class="value">
+                -Deisniderh@gmail.com <br>
+                -Henrydeisnider@gmail.com <br>
+                -hdeisnider@gmail.com <br>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h2>Location</h2>
+
+            <div class="value private">
+                ██████████████████
+            </div>
+
+            <div class="note">
+                Unavailable
+            </div>
+
+        </div>
+
+        <div class="contact">
+            <h2>Phone Number</h2>
+
+            <div class="value private">
+                +998 ██ ███ ██ ██
+            </div>
+
+            <div class="note">
+                Unavailable
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
