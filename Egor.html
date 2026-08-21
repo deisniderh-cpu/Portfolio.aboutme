@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="./4a351bcb-1a19-4055-9d4a-1198b060ce19_removalai_preview.png"
+    >
+
+    <title>Private</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background-image:
+                url("./6d78711d7c8438405ee8a5a50114f9ac.gif");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: white;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.18);
+
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =========================================
+           BACKDROP
+        ========================================= */
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0);
+
+            backdrop-filter: blur(0);
+            -webkit-backdrop-filter: blur(0);
+
+            opacity: 0;
+            pointer-events: none;
+
+            transition:
+                opacity 0.55s ease,
+                backdrop-filter 0.55s ease,
+                background 0.55s ease;
+
+            z-index: 2;
+        }
+
+        .backdrop.active {
+            opacity: 1;
+
+            background:
+                rgba(0, 0, 0, 0.38);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* =========================================
+           CHEAT BUTTON
+        ========================================= */
+
+        .cheat-button {
+            position: fixed;
+
+            top: 22px;
+            left: 22px;
+
+            width: 48px;
+            height: 48px;
+
+            z-index: 30;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.11);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+            color: white;
+            font-size: 21px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .cheat-button:hover {
+            transform: translateY(-2px) scale(1.04);
+
+            background:
+                rgba(255, 120, 190, 0.17);
+        }
+
+        .cheat-button:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================
+           CHEAT MODAL
+        ========================================= */
+
+        .cheat-modal {
+            position: fixed;
+
+            top: 50%;
+            left: 50%;
+
+            width: min(90%, 380px);
+
+            padding: 30px;
+
+            z-index: 50;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.16),
+                    rgba(255, 255, 255, 0.06)
+                );
+
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            box-shadow:
+                0 35px 100px rgba(0, 0, 0, 0.55),
+                0 0 50px rgba(255, 105, 190, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+            text-align: center;
+
+            opacity: 0;
+            pointer-events: none;
+
+            transform:
+                translate(-50%, -45%)
+                scale(0.92);
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.35s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .cheat-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+
+            transform:
+                translate(-50%, -50%)
+                scale(1);
+        }
+
+        .cheat-title {
+            margin-bottom: 10px;
+
+            font-size: 25px;
+            font-weight: 800;
+
+            color: #ffb6dc;
+
+            text-shadow:
+                0 0 10px rgba(255, 112, 190, 0.8),
+                0 0 30px rgba(255, 75, 174, 0.45);
+        }
+
+        .cheat-description {
+            margin-bottom: 20px;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            color:
+                rgba(255, 255, 255, 0.65);
+        }
+
+        .cheat-input {
+            width: 100%;
+            height: 52px;
+
+            padding: 0 15px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 15px;
+
+            outline: none;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .cheat-input:focus {
+            border-color:
+                rgba(255, 160, 215, 0.7);
+
+            background:
+                rgba(255, 120, 190, 0.1);
+
+            box-shadow:
+                0 0 25px rgba(255, 75, 174, 0.12);
+        }
+
+        .cheat-actions {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .cheat-actions button {
+            flex: 1;
+        }
+
+        .cheat-message {
+            min-height: 20px;
+
+            margin-top: 13px;
+
+            font-size: 13px;
+
+            color: #ffb6dc;
+        }
+
+        /* =========================================
+           HEART COUNTER
+        ========================================= */
+
+        .heart-counter {
+            position: fixed;
+
+            top: 22px;
+            right: 22px;
+
+            z-index: 20;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 10px 16px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.11);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .heart-counter:hover {
+            transform: translateY(-2px);
+
+            background:
+                rgba(255, 120, 190, 0.17);
+        }
+
+        .heart-icon {
+            font-size: 21px;
+        }
+
+        .heart-number {
+            font-size: 16px;
+
+            font-weight: 800;
+
+            color: #ffc5e4;
+        }
+
+        /* =========================================
+           GLASS CARD
+        ========================================= */
+
+        .glass-card {
+            position: relative;
+
+            z-index: 3;
+
+            width: min(90%, 430px);
+
+            padding:
+                48px 40px 42px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.16),
+                    rgba(255, 255, 255, 0.06)
+                );
+
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+            text-align: center;
+
+            transition:
+                width 0.6s cubic-bezier(.22, 1, .36, 1),
+                min-height 0.6s cubic-bezier(.22, 1, .36, 1),
+                padding 0.6s cubic-bezier(.22, 1, .36, 1),
+                border-radius 0.6s ease,
+                transform 0.6s cubic-bezier(.22, 1, .36, 1);
+
+            animation:
+                cardAppear 0.7s ease forwards;
+        }
+
+        .glass-card.modal {
+            width: min(94%, 700px);
+
+            min-height: 400px;
+
+            padding:
+                45px 45px;
+
+            border-radius: 30px;
+
+            transform: scale(1.02);
+
+            box-shadow:
+                0 35px 100px rgba(0, 0, 0, 0.55),
+                0 0 50px rgba(255, 105, 190, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 10%;
+            right: 10%;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.7),
+                    transparent
+                );
+        }
+
+        /* =========================================
+           SCREENS
+        ========================================= */
+
+        .screen {
+            transition:
+                opacity 0.35s ease,
+                transform 0.45s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .screen.hidden {
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transform:
+                scale(0.94)
+                translateY(12px);
+        }
+
+        .screen.visible {
+            opacity: 1;
+
+            transform:
+                scale(1)
+                translateY(0);
+        }
+
+        /* =========================================
+           TITLES
+        ========================================= */
+
+        .title {
+            margin-bottom: 32px;
+
+            font-size:
+                clamp(30px, 7vw, 42px);
+
+            line-height: 1.15;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+
+            color: #ffb6dc;
+
+            text-shadow:
+                0 0 10px rgba(255, 112, 190, 0.8),
+                0 0 30px rgba(255, 75, 174, 0.45);
+
+            animation:
+                titleGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        .question {
+            margin-bottom: 30px;
+
+            font-size:
+                clamp(26px, 6.5vw, 38px);
+
+            line-height: 1.2;
+
+            font-weight: 800;
+
+            color: #ffb6dc;
+
+            text-shadow:
+                0 0 10px rgba(255, 112, 190, 0.8),
+                0 0 30px rgba(255, 75, 174, 0.45);
+        }
+
+        .code-description {
+            margin-bottom: 22px;
+
+            color:
+                rgba(255, 255, 255, 0.72);
+
+            font-size: 14px;
+        }
+
+        /* =========================================
+           INPUT
+        ========================================= */
+
+        .code-input {
+            width: 100%;
+
+            height: 58px;
+
+            padding:
+                0 18px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 16px;
+
+            outline: none;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            box-shadow:
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.1);
+
+            transition:
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .code-input::placeholder {
+            color:
+                rgba(255, 255, 255, 0.42);
+        }
+
+        .code-input:focus {
+            border-color:
+                rgba(255, 160, 215, 0.7);
+
+            background:
+                rgba(255, 120, 190, 0.1);
+
+            box-shadow:
+                0 0 25px rgba(255, 75, 174, 0.12),
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.15);
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .buttons {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+
+            width: 100%;
+        }
+
+        .choice-button {
+            position: relative;
+
+            width: 100%;
+
+            min-height: 58px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.14),
+                    rgba(255, 255, 255, 0.06)
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 650;
+
+            letter-spacing: 0.3px;
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            box-shadow:
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.12),
+                0 8px 25px
+                rgba(0, 0, 0, 0.15);
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .choice-button::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 60%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.18),
+                    transparent
+                );
+
+            transform: skewX(-20deg);
+
+            transition:
+                left 0.6s ease;
+        }
+
+        .choice-button:hover {
+            transform:
+                translateY(-3px);
+
+            border-color:
+                rgba(255, 160, 215, 0.7);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 143, 207, 0.22),
+                    rgba(255, 255, 255, 0.08)
+                );
+
+            box-shadow:
+                0 10px 35px
+                rgba(255, 75, 174, 0.22),
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.2);
+        }
+
+        .choice-button:hover::before {
+            left: 140%;
+        }
+
+        .choice-button:active {
+            transform:
+                scale(0.97);
+        }
+
+        .pink-button {
+            color: #ffc5e4;
+
+            text-shadow:
+                0 0 10px
+                rgba(255, 105, 190, 0.45);
+        }
+
+        /* =========================================
+           ERROR
+        ========================================= */
+
+        .error {
+            margin-top: 14px;
+
+            min-height: 20px;
+
+            font-size: 14px;
+
+            color:
+                #ff9fcf;
+
+            opacity: 0;
+
+            transform:
+                translateY(-5px);
+
+            transition:
+                opacity 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .error.show {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+        /* =========================================
+           HEARTS SCREEN
+        ========================================= */
+
+        .heart-panel {
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.14);
+
+            border-radius: 17px;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+        }
+
+        .heart-panel-title {
+            font-size: 14px;
+
+            color:
+                rgba(255, 255, 255, 0.7);
+
+            margin-bottom: 10px;
+        }
+
+        .earn-button {
+            min-height: 48px;
+
+            font-size: 15px;
+        }
+
+        /* =========================================
+           PHOTO GALLERY
+        ========================================= */
+
+        .gallery {
+            width: 100%;
+
+            margin-top: 25px;
+        }
+
+        .photo-card {
+            position: relative;
+
+            width: 100%;
+
+            height: 330px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.15);
+        }
+
+        .photo-image {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            filter: blur(22px);
+
+            transform: scale(1.08);
+
+            transition:
+                filter 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .photo-card.unlocked .photo-image {
+            filter: blur(0);
+
+            transform: scale(1);
+        }
+
+        .photo-lock {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            background:
+                rgba(0, 0, 0, 0.25);
+
+            backdrop-filter: blur(4px);
+
+            transition:
+                opacity 0.5s ease;
+        }
+
+        .photo-card.unlocked .photo-lock {
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .lock-icon {
+            font-size: 38px;
+        }
+
+        .lock-text {
+            font-size: 15px;
+
+            font-weight: 700;
+
+            color: white;
+        }
+
+        .unlock-button {
+            width: auto;
+
+            min-width: 180px;
+
+            min-height: 48px;
+
+            padding:
+                0 20px;
+
+            margin-top: 4px;
+        }
+
+        .photo-info {
+            position: absolute;
+
+            bottom: 12px;
+
+            left: 12px;
+            right: 12px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding:
+                9px 12px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(0, 0, 0, 0.42);
+
+            backdrop-filter: blur(10px);
+
+            font-size: 13px;
+
+            z-index: 5;
+        }
+
+        .photo-number {
+            color:
+                rgba(255, 255, 255, 0.85);
+        }
+
+        .photo-price {
+            color: #ffc5e4;
+
+            font-weight: 800;
+        }
+
+        /* =========================================
+           GALLERY NAVIGATION
+        ========================================= */
+
+        .gallery-navigation {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-top: 15px;
+
+            gap: 15px;
+        }
+
+        .gallery-nav-button {
+            width: 58px;
+
+            height: 48px;
+
+            flex-shrink: 0;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 14px;
+
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            color: white;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            backdrop-filter: blur(12px);
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .gallery-nav-button:hover {
+            transform:
+                translateY(-2px);
+
+            background:
+                rgba(255, 130, 195, 0.18);
+        }
+
+        .gallery-counter {
+            color:
+                rgba(255, 255, 255, 0.7);
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+        /* =========================================
+           REQUEST HEARTS
+        ========================================= */
+
+        .request-box {
+            margin-top: 20px;
+
+            padding: 17px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.13);
+
+            border-radius: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+        }
+
+        .request-text {
+            color:
+                rgba(255, 255, 255, 0.72);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 12px;
+        }
+
+        /* =========================================
+           NOTIFICATION
+        ========================================= */
+
+        .notification {
+            position: fixed;
+
+            top: 28px;
+            left: 50%;
+
+            width: min(90%, 380px);
+
+            padding:
+                18px 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 13px;
+
+            border:
+                1px solid
+                rgba(255, 130, 130, 0.35);
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.17),
+                    rgba(255, 70, 70, 0.12)
+                );
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.4),
+                0 0 35px
+                rgba(255, 50, 50, 0.18),
+                inset 0 1px 1px
+                rgba(255, 255, 255, 0.2);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transform:
+                translate(-50%, -25px)
+                scale(0.94);
+
+            transition:
+                opacity 0.35s ease,
+                transform 0.4s
+                cubic-bezier(.22, 1, .36, 1);
+
+            z-index: 100;
+        }
+
+        .notification.show {
+            opacity: 1;
+
+            transform:
+                translate(-50%, 0)
+                scale(1);
+        }
+
+        .notification-icon {
+            font-size: 30px;
+        }
+
+        .notification-text {
+            font-size: 16px;
+
+            font-weight: 750;
+
+            color: white;
+        }
+
+        /* =========================================
+           ANIMATIONS
+        ========================================= */
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(25px)
+                    scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow:
+                    0 0 8px
+                    rgba(255, 112, 190, 0.65),
+
+                    0 0 20px
+                    rgba(255, 75, 174, 0.3);
+            }
+
+            to {
+                text-shadow:
+                    0 0 14px
+                    rgba(255, 112, 190, 0.95),
+
+                    0 0 35px
+                    rgba(255, 75, 174, 0.55);
+            }
+        }
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px;
+
+                background-attachment:
+                    scroll;
+            }
+
+            .glass-card {
+                width: 100%;
+
+                padding:
+                    40px 24px 32px;
+
+                border-radius:
+                    24px;
+            }
+
+            .glass-card.modal {
+                width: 100%;
+
+                padding:
+                    35px 22px 28px;
+
+                border-radius:
+                    24px;
+            }
+
+            .title {
+                font-size: 35px;
+            }
+
+            .question {
+                font-size: 29px;
+            }
+
+            .choice-button {
+                min-height: 56px;
+            }
+
+            .photo-card {
+                height: 270px;
+            }
+
+            .heart-counter {
+                top: 12px;
+                right: 12px;
+            }
+
+            .cheat-button {
+                top: 12px;
+                left: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKDROP
+    ========================================= -->
+
+    <div
+        class="backdrop"
+        id="backdrop">
+    </div>
+
+
+    <!-- =========================================
+         CHEAT BUTTON
+    ========================================= -->
+
+    <button
+        class="cheat-button"
+        id="cheatButton"
+        type="button"
+        title="Ввести чит-код">
+
+        🔐
+
+    </button>
+
+
+    <!-- =========================================
+         HEART COUNTER
+    ========================================= -->
+
+    <div
+        class="heart-counter"
+        id="heartCounter"
+        title="Нажми, чтобы посмотреть баланс">
+
+        <span class="heart-icon">
+            ❤️
+        </span>
+
+        <span
+            class="heart-number"
+            id="heartNumber">
+
+            5
+
+        </span>
+
+    </div>
+
+
+    <!-- =========================================
+         CHEAT MODAL
+    ========================================= -->
+
+    <div
+        class="cheat-modal"
+        id="cheatModal">
+
+        <div class="cheat-title">
+            🔐 Секретный код
+        </div>
+
+        <div class="cheat-description">
+            Введи полученный код.<br>
+            Каждый код можно использовать только один раз.
+        </div>
+
+        <input
+            class="cheat-input"
+            id="cheatInput"
+            type="text"
+            maxlength="4"
+            placeholder="XXXX"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <div class="cheat-actions">
+
+            <button
+                class="choice-button pink-button"
+                id="activateCheat"
+                type="button">
+
+                Активировать
+
+            </button>
+
+            <button
+                class="choice-button"
+                id="closeCheat"
+                type="button">
+
+                Закрыть
+
+            </button>
+
+        </div>
+
+        <div
+            class="cheat-message"
+            id="cheatMessage">
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         GLASS WINDOW
+    ========================================= -->
+
+    <main
+        class="glass-card"
+        id="glassCard">
+
+
+        <!-- ======================================
+             CODE SCREEN
+        ======================================= -->
+
+        <section
+            class="screen visible"
+            id="codeScreen">
+
+            <h1 class="title">
+                Введи свой код
+            </h1>
+
+            <p class="code-description">
+                Только для своих.
+            </p>
+
+            <div class="buttons">
+
+                <input
+                    class="code-input"
+                    id="codeInput"
+                    type="text"
+                    placeholder="Введите код"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button
+                    class="choice-button pink-button"
+                    id="enterButton"
+                    type="button">
+
+                    Войти
+
+                </button>
+
+            </div>
+
+            <div
+                class="error"
+                id="error">
+
+                Неверный код
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EGOR SCREEN
+        ======================================= -->
+
+        <section
+            class="screen hidden"
+            id="egorScreen">
+
+            <h2 class="question">
+                Привет, Егор,<br>
+                ты любишь меня?
+            </h2>
+
+            <div class="buttons">
+
+                <button
+                    class="choice-button pink-button"
+                    id="egorYes"
+                    type="button">
+
+                    Да ❤️
+
+                </button>
+
+                <button
+                    class="choice-button"
+                    id="egorNo"
+                    type="button">
+
+                    Нет
+
+                </button>
+
+            </div>
+
+
+            <!-- HEART PANEL -->
+
+            <div class="heart-panel">
+
+                <div class="heart-panel-title">
+                    Твои сердечки
+                </div>
+
+                <button
+                    class="choice-button earn-button"
+                    id="earnButton"
+                    type="button">
+
+                    ❤️ Заработать сердечки
+
+                </button>
+
+            </div>
+
+
+            <!-- PHOTO GALLERY -->
+
+            <div class="gallery">
+
+                <div
+                    class="photo-card"
+                    id="photoCard">
+
+                    <img
+                        class="photo-image"
+                        id="photoImage"
+                        src=""
+                        alt="Приватная фотография"
+                    >
+
+                    <div class="photo-lock">
+
+                        <div class="lock-icon">
+                            🔒
+                        </div>
+
+                        <div
+                            class="lock-text"
+                            id="lockText">
+
+                            Откроется за 3 ❤️
+
+                        </div>
+
+                        <button
+                            class="choice-button unlock-button"
+                            id="unlockButton"
+                            type="button">
+
+                            Открыть ❤️
+
+                        </button>
+
+                    </div>
+
+                    <div class="photo-info">
+
+                        <span
+                            class="photo-number"
+                            id="photoNumber">
+
+                            Фото 1 / 10
+
+                        </span>
+
+                        <span
+                            class="photo-price"
+                            id="photoPrice">
+
+                            3 ❤️
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GALLERY NAVIGATION -->
+
+                <div class="gallery-navigation">
+
+                    <button
+                        class="gallery-nav-button"
+                        id="prevPhoto"
+                        type="button">
+
+                        ←
+
+                    </button>
+
+                    <div
+                        class="gallery-counter"
+                        id="galleryCounter">
+
+                        1 / 10
+
+                    </div>
+
+                    <button
+                        class="gallery-nav-button"
+                        id="nextPhoto"
+                        type="button">
+
+                        →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- REQUEST HEARTS -->
+
+            <div class="request-box">
+
+                <div class="request-text">
+
+                    Не хватает сердечек?
+                    Можешь попросить ещё ❤️
+
+                </div>
+
+                <button
+                    class="choice-button"
+                    id="requestHearts"
+                    type="button">
+
+                    Попросить сердечки
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             TETO
+        ======================================= -->
+
+        <section
+            class="screen hidden"
+            id="tetoScreen">
+
+            <h2 class="question">
+                Почему ты мне<br>
+                так мало пишешь?
+            </h2>
+
+            <div class="buttons">
+
+                <button
+                    class="choice-button pink-button"
+                    id="tetoButton"
+                    type="button">
+
+                    Написать 💌
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             WAX
+        ======================================= -->
+
+        <section
+            class="screen hidden"
+            id="waxScreen">
+
+            <h2 class="question">
+                Ты ещё помнишь<br>
+                обо мне?
+            </h2>
+
+            <div class="buttons">
+
+                <button
+                    class="choice-button pink-button"
+                    id="waxButton"
+                    type="button">
+
+                    Конечно ❤️
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EGOR PROOF
+        ======================================= -->
+
+        <section
+            class="screen hidden"
+            id="proofScreen">
+
+            <h2 class="question">
+                Тогда докажи.
+            </h2>
+
+            <div class="buttons">
+
+                <button
+                    class="choice-button pink-button"
+                    id="proveButton"
+                    type="button">
+
+                    Доказать ❤️
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         NOTIFICATION
+    ========================================= -->
+
+    <div
+        class="notification"
+        id="notification">
+
+        <div
+            class="notification-icon"
+            id="notificationIcon">
+
+            😡
+
+        </div>
+
+        <div
+            class="notification-text"
+            id="notificationText">
+
+            Ты чё, сука?
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =====================================================
+           НАСТРОЙКИ
+        ===================================================== */
+
+        const START_HEARTS = 5;
+
+
+        /* =====================================================
+           📸 ФОТОГРАФИИ
+        ===================================================== */
+
+        const photos = [
+
+            {
+                image: "./photos/dadang1.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang2.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang3.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang4.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang5.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang6.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang7.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang8.jpg",
+                price: 3
+            },
+
+            {
+                image: "./photos/dadang9.jpg",
+                price: 10
+            },
+
+            {
+                image: "./photos/dadang10.jpg",
+                price: 10
+            }
+
+        ];
+
+
+        /* =====================================================
+           🔐 30 ЧИТ-КОДОВ
+           
+           КАЖДЫЙ КОД = +5 ❤️
+           
+           Каждый код можно использовать только один раз
+           на конкретном браузере / устройстве.
+        ===================================================== */
+
+        const CHEAT_CODES = [
+
+            "A7K2",
+            "M4Q8",
+            "Z9P3",
+            "B6X1",
+            "R5T7",
+            "N8C4",
+            "H2V9",
+            "K7D5",
+            "P3L8",
+            "W6F2",
+
+            "Y4J9",
+            "C8M1",
+            "T5R3",
+            "G9B6",
+            "X2N7",
+            "Q4H8",
+            "D7K3",
+            "V5P1",
+            "L9W4",
+            "F2Z8",
+
+            "S6C5",
+            "J3Y7",
+            "U8G2",
+            "E4X9",
+            "O7M5",
+            "I2R6",
+            "K8V3",
+            "B4T9",
+            "N6Q1",
+            "Z5H7"
+
+        ];
+
+
+        /* =====================================================
+           ELEMENTS
+        ===================================================== */
+
+        const glassCard =
+            document.getElementById("glassCard");
+
+        const backdrop =
+            document.getElementById("backdrop");
+
+        const codeScreen =
+            document.getElementById("codeScreen");
+
+        const egorScreen =
+            document.getElementById("egorScreen");
+
+        const tetoScreen =
+            document.getElementById("tetoScreen");
+
+        const waxScreen =
+            document.getElementById("waxScreen");
+
+        const proofScreen =
+            document.getElementById("proofScreen");
+
+        const codeInput =
+            document.getElementById("codeInput");
+
+        const enterButton =
+            document.getElementById("enterButton");
+
+        const error =
+            document.getElementById("error");
+
+        const notification =
+            document.getElementById("notification");
+
+        const notificationIcon =
+            document.getElementById("notificationIcon");
+
+        const notificationText =
+            document.getElementById("notificationText");
+
+        const heartNumber =
+            document.getElementById("heartNumber");
+
+        const heartCounter =
+            document.getElementById("heartCounter");
+
+        const photoCard =
+            document.getElementById("photoCard");
+
+        const photoImage =
+            document.getElementById("photoImage");
+
+        const photoNumber =
+            document.getElementById("photoNumber");
+
+        const photoPrice =
+            document.getElementById("photoPrice");
+
+        const lockText =
+            document.getElementById("lockText");
+
+        const unlockButton =
+            document.getElementById("unlockButton");
+
+        const galleryCounter =
+            document.getElementById("galleryCounter");
+
+        const prevPhoto =
+            document.getElementById("prevPhoto");
+
+        const nextPhoto =
+            document.getElementById("nextPhoto");
+
+        const earnButton =
+            document.getElementById("earnButton");
+
+        const requestHearts =
+            document.getElementById("requestHearts");
+
+
+        /* =====================================================
+           CHEAT ELEMENTS
+        ===================================================== */
+
+        const cheatButton =
+            document.getElementById("cheatButton");
+
+        const cheatModal =
+            document.getElementById("cheatModal");
+
+        const cheatInput =
+            document.getElementById("cheatInput");
+
+        const activateCheat =
+            document.getElementById("activateCheat");
+
+        const closeCheat =
+            document.getElementById("closeCheat");
+
+        const cheatMessage =
+            document.getElementById("cheatMessage");
+
+
+        /* =====================================================
+           USER DATA
+        ===================================================== */
+
+        let currentUser = null;
+
+        let hearts = START_HEARTS;
+
+        let currentPhoto = 0;
+
+        let unlockedPhotos = [];
+
+        let notificationTimer;
+
+
+        /* =====================================================
+           SCREEN SWITCH
+        ===================================================== */
+
+        function switchScreen(nextScreen) {
+
+            const screens = [
+                codeScreen,
+                egorScreen,
+                tetoScreen,
+                waxScreen,
+                proofScreen
+            ];
+
+            screens.forEach(screen => {
+
+                screen.classList.remove("visible");
+
+                screen.classList.add("hidden");
+
+            });
+
+            setTimeout(() => {
+
+                nextScreen.classList.remove("hidden");
+
+                nextScreen.classList.add("visible");
+
+            }, 220);
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        function activateModal() {
+
+            backdrop.classList.add("active");
+
+            glassCard.classList.add("modal");
+
+        }
+
+
+        /* =====================================================
+           NOTIFICATION
+        ===================================================== */
+
+        function showNotification(icon, text) {
+
+            clearTimeout(notificationTimer);
+
+            notificationIcon.textContent = icon;
+
+            notificationText.textContent = text;
+
+            notification.classList.add("show");
+
+            notificationTimer =
+                setTimeout(() => {
+
+                    notification.classList.remove("show");
+
+                }, 3000);
+
+        }
+
+
+        /* =====================================================
+           LOCAL STORAGE
+        ===================================================== */
+
+        function getStorageKey() {
+
+            return "private_site_" + currentUser;
+
+        }
+
+
+        function saveData() {
+
+            if (!currentUser) {
+                return;
+            }
+
+            const data = {
+
+                hearts: hearts,
+
+                unlockedPhotos:
+                    unlockedPhotos
+
+            };
+
+            localStorage.setItem(
+                getStorageKey(),
+                JSON.stringify(data)
+            );
+
+        }
+
+
+        function loadData() {
+
+            if (!currentUser) {
+                return;
+            }
+
+            const saved =
+                localStorage.getItem(
+                    getStorageKey()
+                );
+
+            if (!saved) {
+
+                hearts =
+                    START_HEARTS;
+
+                unlockedPhotos = [];
+
+                saveData();
+
+                return;
+            }
+
+
+            try {
+
+                const data =
+                    JSON.parse(saved);
+
+                hearts =
+                    Number.isFinite(data.hearts)
+                        ? data.hearts
+                        : START_HEARTS;
+
+                unlockedPhotos =
+                    Array.isArray(
+                        data.unlockedPhotos
+                    )
+                        ? data.unlockedPhotos
+                        : [];
+
+            }
+
+            catch {
+
+                hearts =
+                    START_HEARTS;
+
+                unlockedPhotos = [];
+
+            }
+
+        }
+
+
+        /* =====================================================
+           ❤️ ОБНОВЛЕНИЕ БАЛАНСА
+        ===================================================== */
+
+        function updateHearts() {
+
+            heartNumber.textContent =
+                hearts;
+
+            saveData();
+
+        }
+
+
+        /* =====================================================
+           🔐 STORAGE ДЛЯ ИСПОЛЬЗОВАННЫХ ЧИТ-КОДОВ
+           
+           ВАЖНО:
+           Это отдельное глобальное хранилище браузера.
+           
+           Поэтому код нельзя повторно использовать
+           в этом браузере даже после выхода из аккаунта.
+        ===================================================== */
+
+        const CHEAT_STORAGE_KEY =
+            "private_site_used_cheat_codes";
+
+
+        function getUsedCheatCodes() {
+
+            const saved =
+                localStorage.getItem(
+                    CHEAT_STORAGE_KEY
+                );
+
+            if (!saved) {
+                return [];
+            }
+
+            try {
+
+                const parsed =
+                    JSON.parse(saved);
+
+                return Array.isArray(parsed)
+                    ? parsed
+                    : [];
+
+            }
+
+            catch {
+
+                return [];
+
+            }
+
+        }
+
+
+        function saveUsedCheatCodes(codes) {
+
+            localStorage.setItem(
+                CHEAT_STORAGE_KEY,
+                JSON.stringify(codes)
+            );
+
+        }
+
+
+        /* =====================================================
+           ❤️ АКТИВАЦИЯ ЧИТ-КОДА
+        ===================================================== */
+
+        function redeemCheatCode() {
+
+            if (!currentUser) {
+
+                cheatMessage.textContent =
+                    "Сначала войди на сайт.";
+
+                return;
+
+            }
+
+
+            const code =
+                cheatInput.value
+                    .trim()
+                    .toUpperCase();
+
+
+            cheatMessage.textContent = "";
+
+
+            /* Проверяем формат */
+
+            if (!/^[A-Z0-9]{4}$/.test(code)) {
+
+                cheatMessage.textContent =
+                    "Код должен состоять из 4 символов.";
+
+                return;
+
+            }
+
+
+            /* Проверяем существование кода */
+
+            if (!CHEAT_CODES.includes(code)) {
+
+                cheatMessage.textContent =
+                    "❌ Неверный чит-код.";
+
+                return;
+
+            }
+
+
+            /* Получаем уже использованные */
+
+            const usedCodes =
+                getUsedCheatCodes();
+
+
+            /* Проверяем повторное использование */
+
+            if (usedCodes.includes(code)) {
+
+                cheatMessage.textContent =
+                    "💔 Этот код уже был использован.";
+
+                return;
+
+            }
+
+
+            /* Добавляем код в список использованных */
+
+            usedCodes.push(code);
+
+            saveUsedCheatCodes(usedCodes);
+
+
+            /* Добавляем 5 сердечек */
+
+            hearts += 5;
+
+            updateHearts();
+
+
+            /* Очищаем поле */
+
+            cheatInput.value = "";
+
+
+            /* Сообщение */
+
+            cheatMessage.textContent =
+                "❤️ Код активирован! +5 сердечек";
+
+
+            showNotification(
+                "❤️",
+                "Тебе добавили 5 сердечек!"
+            );
+
+        }
+
+
+        /* =====================================================
+           CHEAT BUTTON
+        ===================================================== */
+
+        cheatButton.addEventListener(
+            "click",
+            () => {
+
+                cheatModal.classList.add("active");
+
+                backdrop.classList.add("active");
+
+                setTimeout(() => {
+
+                    cheatInput.focus();
+
+                }, 100);
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE CHEAT
+        ===================================================== */
+
+        closeCheat.addEventListener(
+            "click",
+            () => {
+
+                cheatModal.classList.remove("active");
+
+                backdrop.classList.remove("active");
+
+                cheatMessage.textContent = "";
+
+                cheatInput.value = "";
+
+            }
+        );
+
+
+        /* =====================================================
+           ACTIVATE CHEAT
+        ===================================================== */
+
+        activateCheat.addEventListener(
+            "click",
+            redeemCheatCode
+        );
+
+
+        /* Enter в поле чит-кода */
+
+        cheatInput.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "Enter") {
+
+                    redeemCheatCode();
+
+                }
+
+                if (event.key === "Escape") {
+
+                    closeCheat.click();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           CODE LOGIN
+        ===================================================== */
+
+        function checkCode() {
+
+            const code =
+                codeInput.value
+                    .trim()
+                    .toLowerCase();
+
+            error.classList.remove("show");
+
+
+            /* GOOSE / EGOR */
+
+            if (code === "goose1999") {
+
+                currentUser =
+                    "goose1999";
+
+                loadData();
+
+                updateHearts();
+
+                activateModal();
+
+                switchScreen(
+                    egorScreen
+                );
+
+                currentPhoto = 0;
+
+                renderPhoto();
+
+                return;
+
+            }
+
+
+            /* TETO */
+
+            if (code === "teto2013") {
+
+                currentUser =
+                    "teto2013";
+
+                activateModal();
+
+                switchScreen(
+                    tetoScreen
+                );
+
+                return;
+
+            }
+
+
+            /* WAX */
+
+            if (code === "wax2008") {
+
+                currentUser =
+                    "wax2008";
+
+                activateModal();
+
+                switchScreen(
+                    waxScreen
+                );
+
+                return;
+
+            }
+
+
+            /* ERROR */
+
+            error.classList.add("show");
+
+            codeInput.value = "";
+
+            codeInput.focus();
+
+        }
+
+
+        enterButton.addEventListener(
+            "click",
+            checkCode
+        );
+
+
+        codeInput.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.key === "Enter") {
+
+                    checkCode();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           PHOTO RENDER
+        ===================================================== */
+
+        function renderPhoto() {
+
+            if (!photos.length) {
+                return;
+            }
+
+            const photo =
+                photos[currentPhoto];
+
+
+            photoImage.src =
+                photo.image;
+
+
+            photoNumber.textContent =
+                `Фото ${currentPhoto + 1} / ${photos.length}`;
+
+
+            galleryCounter.textContent =
+                `${currentPhoto + 1} / ${photos.length}`;
+
+
+            photoPrice.textContent =
+                `${photo.price} ❤️`;
+
+
+            lockText.textContent =
+                `Откроется за ${photo.price} ❤️`;
+
+
+            const isUnlocked =
+                unlockedPhotos.includes(
+                    currentPhoto
+                );
+
+
+            if (isUnlocked) {
+
+                photoCard.classList.add(
+                    "unlocked"
+                );
+
+                unlockButton.textContent =
+                    "Открыто ❤️";
+
+            }
+
+            else {
+
+                photoCard.classList.remove(
+                    "unlocked"
+                );
+
+                unlockButton.textContent =
+                    `Открыть за ${photo.price} ❤️`;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           UNLOCK PHOTO
+        ===================================================== */
+
+        unlockButton.addEventListener(
+            "click",
+            () => {
+
+                const photo =
+                    photos[currentPhoto];
+
+
+                /* Уже открыта */
+
+                if (
+                    unlockedPhotos.includes(
+                        currentPhoto
+                    )
+                ) {
+
+                    showNotification(
+                        "❤️",
+                        "Эта фотография уже открыта."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Не хватает сердечек */
+
+                if (
+                    hearts < photo.price
+                ) {
+
+                    showNotification(
+                        "💔",
+                        "Не хватает сердечек."
+                    );
+
+                    return;
+
+                }
+
+
+                /* Списываем */
+
+                hearts -=
+                    photo.price;
+
+
+                /* Запоминаем */
+
+                unlockedPhotos.push(
+                    currentPhoto
+                );
+
+
+                /* Сохраняем */
+
+                updateHearts();
+
+                renderPhoto();
+
+
+                showNotification(
+                    "❤️",
+                    "Фотография открыта!"
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           PREVIOUS PHOTO
+        ===================================================== */
+
+        prevPhoto.addEventListener(
+            "click",
+            () => {
+
+                currentPhoto--;
+
+                if (
+                    currentPhoto < 0
+                ) {
+
+                    currentPhoto =
+                        photos.length - 1;
+
+                }
+
+                renderPhoto();
+
+            }
+        );
+
+
+        /* =====================================================
+           NEXT PHOTO
+        ===================================================== */
+
+        nextPhoto.addEventListener(
+            "click",
+            () => {
+
+                currentPhoto++;
+
+                if (
+                    currentPhoto >=
+                    photos.length
+                ) {
+
+                    currentPhoto = 0;
+
+                }
+
+                renderPhoto();
+
+            }
+        );
+
+
+        /* =====================================================
+           HEART COUNTER
+        ===================================================== */
+
+        heartCounter.addEventListener(
+            "click",
+            () => {
+
+                if (!currentUser) {
+                    return;
+                }
+
+                showNotification(
+                    "❤️",
+                    `У тебя ${hearts} сердечек`
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           EARN HEARTS
+        ===================================================== */
+
+        earnButton.addEventListener(
+            "click",
+            () => {
+
+                showNotification(
+                    "❤️",
+                    "Хочешь сердечки? Тогда попроси их у меня 😌"
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           REQUEST HEARTS
+        ===================================================== */
+
+        requestHearts.addEventListener(
+            "click",
+            () => {
+
+                const message =
+                    encodeURIComponent(
+                        `Привет! Я хочу ещё сердечек ❤️ Сейчас у меня ${hearts}. Можешь подарить мне ещё?`
+                    );
+
+                window.location.href =
+                    "https://t.me/lipaaa2009?text="
+                    + message;
+
+            }
+        );
+
+
+        /* =====================================================
+           EGOR — NO
+        ===================================================== */
+
+        document
+            .getElementById("egorNo")
+            .addEventListener(
+                "click",
+                () => {
+
+                    showNotification(
+                        "😡",
+                        "Ты чё, сука?"
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           EGOR — YES
+        ===================================================== */
+
+        document
+            .getElementById("egorYes")
+            .addEventListener(
+                "click",
+                () => {
+
+                    switchScreen(
+                        proofScreen
+                    );
+
+                }
+            );
+
+
+        /* =====================================================
+           PROVE
+        ===================================================== */
+
+        document
+            .getElementById("proveButton")
+            .addEventListener(
+                "click",
+                () => {
+
+                    const message =
+                        encodeURIComponent(
+                            "Я тебя люблю"
+                        );
+
+                    window.location.href =
+                        "https://t.me/lipaaa2009?text="
+                        + message;
+
+                }
+            );
+
+
+        /* =====================================================
+           TETO
+        ===================================================== */
+
+        document
+            .getElementById("tetoButton")
+            .addEventListener(
+                "click",
+                () => {
+
+                    const message =
+                        encodeURIComponent(
+                            "Я буду писать тебе чаще ❤️"
+                        );
+
+                    window.location.href =
+                        "https://t.me/lipaaa2009?text="
+                        + message;
+
+                }
+            );
+
+
+        /* =====================================================
+           WAX
+        ===================================================== */
+
+        document
+            .getElementById("waxButton")
+            .addEventListener(
+                "click",
+                () => {
+
+                    const message =
+                        encodeURIComponent(
+                            "Конечно помню тебя ❤️"
+                        );
+
+                    window.location.href =
+                        "https://t.me/lipaaa2009?text="
+                        + message;
+
+                }
+            );
+
+
+        /* =====================================================
+           START
+        ===================================================== */
+
+        codeInput.focus();
+
+    </script>
+
+</body>
+</html>
